@@ -1044,8 +1044,31 @@
                 <a href="#agendamento">Contato</a>
             </nav>
 
+            <div class="acoes-topo" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            
+
+            </div>
             <!-- Botão CTA Desktop -->
-            <div class="nav-actions">
+            <div class="nav-actions" style="display: flex; align-items: center; gap: 12px;">
+                <!-- Novo botão de Login direcionando para o arquivo separado -->
+                <a href="login.html" style="
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 6px 20px;
+                    border-radius: 999px;
+                    border: 1px solid #D91A46;
+                    background: transparent;
+                    color: #F7ECEE;
+                    font-family: inherit;
+                    font-size: 0.95rem;
+                    font-weight: 500;
+                    text-decoration: none;
+                    transition: background 0.25s ease, color 0.25s ease;
+                    cursor: pointer;
+                " onmouseover="this.style.background='#D91A46'" onmouseout="this.style.background='transparent'">
+                    Entrar
+                </a>
                 <button type="button" class="btn btn-primary" data-open-modal>
                     Agendar Aula
                 </button>
