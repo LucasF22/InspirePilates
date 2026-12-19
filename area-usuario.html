@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Agendamentos | inspire pilates</title>
+  <style>
+    :root {
+      --bg-dark: #0D0507;
+      --bg-card: #16080C;
+      --border-soft: #381620;
+      --crimson: #D91A46;
+      --crimson-hover: #B81239;
+      --text-main: #F7ECEE;
+      --text-muted: #B89CA3;
+      --confirmed: #2ECC71;
+      --pending: #F1C40F;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #2B0B15 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-title span {
+      color: var(--crimson);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(22, 8, 12, 0.85);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--crimson);
+      background: rgba(217, 26, 70, 0.16);
+    }
+
+    .panel {
+      background: rgba(22, 8, 12, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .header-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(56, 22, 32, 0.75);
+      margin-bottom: 20px;
+    }
+
+    .header-info h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+
+    .user-badge {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: #0D0507;
+      border: 1px solid var(--border-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #0D0507;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      border-color: var(--crimson);
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .booking-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .booking-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #0D0507;
+      border: 1px solid var(--border-soft);
+    }
+
+    .booking-code {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .booking-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .booking-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status.confirmado {
+      color: var(--confirmed);
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+    }
+
+    .status.pendente {
+      color: var(--pending);
+      background: rgba(241, 196, 15, 0.14);
+      border: 1px solid rgba(241, 196, 15, 0.45);
+    }
+
+    .status.concluido {
+      color: var(--text-muted);
+      background: rgba(184, 156, 163, 0.12);
+      border: 1px solid var(--border-soft);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="topbar">
+      <a href="index.html" class="brand-title">inspire<span>.</span></a>
+      <nav class="topbar-actions">
+        <a href="index.html" class="btn-link">← Início</a>
+        <a href="login.html" class="btn-link">Trocar conta</a>
+      </nav>
+    </header>
+
+    <main class="panel">
+      <div class="header-info">
+        <h1>Identificação de Agendamentos</h1>
+        <span class="user-badge" id="userBadge">Aluno: visitante</span>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar agendamentos">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="confirmado">Confirmados</button>
+        <button type="button" class="filter-btn" data-filter="pendente">Pendentes</button>
+        <button type="button" class="filter-btn" data-filter="concluido">Concluídos</button>
+      </div>
+
+      <section class="booking-list" id="bookingList" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script>
+    // Dados de exemplo — substitua pelo retorno da sua API/banco de dados
+    const agendamentos = [
+      { codigo: 'AGD-1042', modalidade: 'Cadillac', data: '20/12/2026', horario: '18:30', status: 'confirmado' },
+      { codigo: 'AGD-1058', modalidade: 'Reformer', data: '23/12/2026', horario: '19:30', status: 'pendente' },
+      { codigo: 'AGD-0987', modalidade: 'Solo & Aparelhos', data: '12/12/2026', horario: '18:00', status: 'concluido' }
+    ];
+
+    const labels = {
+      confirmado: 'Confirmado',
+      pendente: 'Pendente',
+      concluido: 'Concluído'
+    };
+
+    const listEl = document.getElementById('bookingList');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    // Opcional: lê e-mail salvo na sessão/query para exibir na identificação
+    const params = new URLSearchParams(window.location.search);
+    const emailParam = params.get('email') || sessionStorage.getItem('inspire_user_email');
+    if (emailParam) {
+      document.getElementById('userBadge').textContent = `Aluno: ${emailParam}`;
+    }
+
+    function renderBookings(filter = 'todos') {
+      const items = filter === 'todos'
+        ? agendamentos
+        : agendamentos.filter((item) => item.status === filter);
+
+      if (!items.length) {
+        listEl.innerHTML = '<div class="empty">Nenhum agendamento encontrado para este filtro.</div>';
+        return;
+      }
+
+      listEl.innerHTML = items.map((item) => `
+        <article class="booking-item">
+          <div>
+            <div class="booking-code">Código: ${item.codigo}</div>
+            <div class="booking-title">Pilates — ${item.modalidade}</div>
+            <div class="booking-meta">Data: ${item.data} • Horário: ${item.horario}</div>
+          </div>
+          <span class="status ${item.status}">${labels[item.status]}</span>
+        </article>
+      `).join('');
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBookings(btn.dataset.filter);
+      });
+    });
+
+    renderBookings();
+  </script>
+
+</body>
+</html>

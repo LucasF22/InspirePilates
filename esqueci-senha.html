@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar senha | inspire pilates</title>
+  <style>
+    :root {
+      --bg-dark: #0D0507;
+      --bg-card: #16080C;
+      --border-soft: #381620;
+      --crimson: #D91A46;
+      --crimson-hover: #B81239;
+      --text-main: #F7ECEE;
+      --text-muted: #B89CA3;
+      --success: #2ECC71;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #2B0B15 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: rgba(22, 8, 12, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-title span {
+      color: var(--crimson);
+    }
+
+    .brand-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #0D0507;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--crimson);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--crimson-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      text-align: center;
+      background: rgba(46, 204, 113, 0.14);
+      border: 1px solid var(--success);
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(56, 22, 32, 0.7);
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--crimson);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="brand">
+      <div class="brand-title">inspire<span>.</span></div>
+      <p class="brand-sub">Informe seu e-mail cadastrado e enviaremos um link para redefinir sua senha.</p>
+    </div>
+
+    <form id="resetForm">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" placeholder="seu@email.com" required autocomplete="email">
+      </div>
+
+      <button type="submit" class="btn-submit">Enviar link de recuperação</button>
+      <div id="feedback" class="feedback"></div>
+    </form>
+
+    <div class="footer-links">
+      <a href="login.html">← Voltar ao login</a>
+      <a href="index.html">Início</a>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('resetForm');
+    const feedback = document.getElementById('feedback');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+
+      feedback.style.display = 'block';
+      feedback.textContent = `Se o e-mail ${email} estiver cadastrado, você receberá um link de recuperação em instantes. (Simulação — conecte a um backend ou serviço de e-mail para envio real.)`;
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
